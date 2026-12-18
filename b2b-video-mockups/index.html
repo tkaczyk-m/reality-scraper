@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockupy pro B2B film</title>
-<meta name="claude:search" content="Podklad pro agenturu k produktovému B2B filmu: mapa produktového ekosystému podle scénáře, obsahové mockupy osmnácti obrazovek a master dashboardu, stav reálných podkladů a otevřené body. Stránka s časovou osou, kreslenými obrazovkami webu, mobilu, kiosku a terminálu a přehledovou tabulkou.">
+<meta name="claude:search" content="Podklad pro agenturu k produktovému B2B filmu: mapa produktového ekosystému podle scénáře, dočasné mockupy osmnácti obrazovek a master dashboardu se stavem reálných screenshotů a otevřené body. Stránka s časovou osou, kreslenými obrazovkami webu, mobilu, kiosku a terminálu a přehledovou tabulkou.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,9 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--plane);outline:no
 .vo{font-style:italic;color:var(--mute);max-width:80ch;margin-bottom:18px}
 .scr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
 .scr.ph1{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
-.scr .shot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:20px;background:var(--plane)}
+.scr .shot{position:relative;padding-top:44px!important;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:20px;background:var(--plane)}
+.scr .shot::before,.hero .lab{content:"Dočasný mockup · nahradí ho reálný screenshot";position:absolute;top:12px;left:16px;font-size:13px;background:#111;color:#fff;padding:2px 10px;border-radius:999px}
+.hero .lab{position:static;display:inline-block;margin-bottom:10px}
 @media(max-width:760px){.scr,.scr.ph1{grid-template-columns:minmax(0,1fr)}}
 .no{font-size:14px;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;margin:4px 6px 8px 0}
@@ -157,22 +159,25 @@ footer{font-size:14px}
 <div class="in hero">
  <div>
   <p class="small mute">PLG group · B2B produktový film 1:50 · podklad pro Heroes Prague · podle scénáře v4 · 18. 12. 2026</p>
-  <h1>18 obrazovek produktu podle scénáře</h1>
-  <p>Ke každé obrazovce ze scénáře je tu obsahový mockup: co na ní je, jaké má prvky a popisky a jaká data ukazuje. U každé je také vyznačeno, jestli jde o reálný produkt, nebo o filmovou zkratku. Vizuální styl je na vás. Mockupy jsou záměrně neutrální, aby šly překreslit do vašeho vizuálního klíče.</p>
+  <h1>Obrazovky produktu pro B2B film a stav jejich podkladů</h1>
+  <p>Ve filmu budou jen rozhraní našich reálných produktů. Kreslené mockupy na této stránce jsou dočasné: ukazují, co má na obrazovce být, abyste mohli začít s animatikem. Jakmile dodáme reálný screenshot, mockup nahradí. U každé obrazovky je stav: screenshot už máme, poptáváme ho u produktového týmu, nebo se obrazovka teprve vytvoří.</p>
   <div class="kpis">
-   <div class="kpi"><b>18 + 1</b><span>produktových obrazovek + master dashboard</span></div>
-   <div class="kpi hl"><b>9</b><span>obrazovek pro animatik 0:00–0:28 (do 22. 12.)</span></div>
-   <div class="kpi"><b>13</b><span>obrazovek stojí na reálném produktu</span></div>
+   <div class="kpi"><b>7</b><span>screenshot máme</span></div>
+   <div class="kpi"><b>7</b><span>poptáváme u produktu</span></div>
+   <div class="kpi"><b>5</b><span>se vytvoří nebo rozhodne</span></div>
+   <div class="kpi hl"><b>9</b><span>obrazovek pro animatik do 22. 12.</span></div>
   </div>
   <div class="todo">
    <b>Co od vás potřebujeme</b>
    <ul>
-    <li>Pro první část animatiku (prolog a nákup) vyjděte z obrazovek 1–9.</li>
-    <li>Ke každé obrazovce s označením „Reálný produkt“ vám pošleme screenshoty nebo demo přístup. Napište, kterou potřebujete nejdřív.</li>
+    <li>Pro animatik (prolog a nákup) vyjděte z obrazovek 1–9. Kde ještě nemáme screenshot, použijte zatím mockup.</li>
+    <li>Reálné screenshoty posíláme průběžně. Ve finální kresbě musí odpovídat skutečnému produktu.</li>
+    <li>Obrazovky označené „Vytvoří se“ zatím nekreslete načisto, jejich podoba se teprve rozhoduje.</li>
     <li>Graf u Advertising Services nesmí dosáhnout vyprodání (viz otevřené body).</li>
    </ul>
   </div>
  </div>
+ <div><span class="lab">Dočasný mockup · nahradí ho reálný screenshot</span>
  <div class="web" aria-label="Mockup: master dashboard">
   <div class="chrome"><i></i><i></i><i></i><span>crm.plg · Přehled ekosystému</span></div>
   <div class="app" style="min-height:0">
@@ -199,6 +204,7 @@ footer{font-size:14px}
    </div>
   </div>
  </div>
+</div>
 </div>
 <p class="in small mute" style="margin-top:14px">Všechna jména, akce a čísla v mockupech jsou ukázková.</p>
 </section>
@@ -227,7 +233,7 @@ footer{font-size:14px}
 <section class="band">
 <div class="in">
  <h2>Obrazovky podle částí scénáře</h2>
- <p class="small mute">Štítky: <span class="tag r">Reálný produkt</span> existuje a dodáme podklad · <span class="tag">Reálné, upravené pro film</span> produkt existuje, ve filmu je zkrácený · <span class="tag c">Filmová vizualizace</span> v produktu takto nevypadá, slouží příběhu</p>
+ <p class="small mute">Stav podkladu: <span class="tag r">Screenshot máme</span> pošleme · <span class="tag">Poptáváme</span> produkt existuje, screenshot zajišťujeme u produktového týmu · <span class="tag c">Vytvoří se</span> v produktu dnes neexistuje, podoba se rozhoduje</p>
 
  <!-- PHASE 0 -->
  <div class="ph" id="f0">
@@ -246,9 +252,9 @@ footer{font-size:14px}
         <div class="row" style="justify-content:space-between"><span>Jednodenní vstupenka</span><span>990 Kč</span></div></div>
        <div class="row" style="justify-content:flex-end"><span class="btn g">Uložit koncept</span><span class="btn">Publikovat akci</span></div></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 1</span><h3>Partnerský portál: založení akce</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 1</span><h3>Partnerský portál: založení akce</h3><span class="tag r">Screenshot máme</span>
     <p>Pořadatel vyplní název, místo, termín, kapacitu a kategorie vstupenek a klikne na <b>Publikovat akci</b>. Pro animatik stačí poslední krok a klik na publikování.</p>
-    <dl><dt>Podklad</dt><dd>Video založení akce v portálu, screenshoty doplníme</dd><dt>Klíčový moment</dt><dd>Klik na „Publikovat“ a akce se objeví v CRM</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Snímky z videa založení akce v portálu</dd><dt>Klíčový moment</dt><dd>Klik na „Publikovat“ a akce se objeví v CRM</dd></dl></div>
   </div>
 
   <div class="scr">
@@ -262,9 +268,9 @@ footer{font-size:14px}
         <div class="row"><span class="btn">Schválit a odeslat</span><span class="btn g" style="background:transparent;color:#e8eaf2;border-color:#3a4258">Upravit</span></div>
        </div></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 2</span><h3>CRM: AI asistent navrhne kampaň</h3><span class="tag">Reálné, upravené pro film</span>
+   <div><span class="no">Obrazovka 2</span><h3>CRM: AI asistent navrhne kampaň</h3><span class="tag c">Vytvoří se</span>
     <p>AI asistent v CRM dnes pomáhá skládat a vysvětlovat pravidla segmentů. Návrh celé kampaně jedním dotazem je ve filmu zkratka. Ukazujte vlastní databázi pořadatele, ne kontakty PLG.</p>
-    <dl><dt>Podklad</dt><dd>AI videa z CRM (Sport Alive), demo CRM</dd><dt>Klíčový moment</dt><dd>Pořadatel kampaň schválí a odešle ze svého CRM</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Rozhoduje se: buď reálný AI asistent v tvorbě segmentů, nebo koncept od CRM týmu</dd><dt>Klíčový moment</dt><dd>Pořadatel kampaň schválí a odešle ze svého CRM</dd></dl></div>
   </div>
 
   <div class="scr">
@@ -276,7 +282,7 @@ footer{font-size:14px}
        <div class="row"><span class="particle"></span><span class="lbl">SSO identita připravena sbírat data o nákupech</span></div>
        <div class="row" style="justify-content:flex-end"><span class="btn g">Spustit test</span><span class="btn">Aktivovat</span></div></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 3</span><h3>CRM: scénář kampaně a start SSO částice</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 3</span><h3>CRM: scénář kampaně a start SSO částice</h3><span class="tag r">Screenshot máme</span>
     <p>Vizuální editor automatizací: spouštěč, čekání, podmínka a akce (e-mail, push, SMS, štítek, věrnostní body). Na tuhle obrazovku navazuje VFX přechod: z monitoru vyletí datová částice.</p>
     <dl><dt>Podklad</dt><dd>Screenshoty editoru scénářů z demo prostředí CRM</dd></dl></div>
   </div>
@@ -301,9 +307,9 @@ footer{font-size:14px}
       <div class="pbtn">Koupit vstupenky</div>
       <div class="lbl" style="font-size:4cqw">Odesláno z CRM pořadatele</div></div></div>
    </div>
-   <div><span class="no">Obrazovka 4</span><h3>Newsletter: notifikace a otevřený e-mail</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 4</span><h3>Newsletter: notifikace a otevřený e-mail</h3><span class="tag r">Screenshot máme</span>
     <p>E-mail je postavený v drag-and-drop editoru CRM a odešle ho kampaň z obrazovky 3. Marek ho otevře u stolu s kamarády.</p>
-    <dl><dt>Podklad</dt><dd>Editor e-mailů v CRM, příklady reálných newsletterů</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Reálný newsletter otevřený v telefonu</dd></dl></div>
   </div>
 
   <div class="scr ph1">
@@ -319,7 +325,7 @@ footer{font-size:14px}
       <div class="pcard" style="text-align:center;padding:3cqw">Pokračovat přes Apple</div>
       <div style="text-align:center"><span class="particle" style="width:5cqw;height:5cqw"></span></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 5</span><h3>SSO: jednotné přihlášení</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 5</span><h3>SSO: jednotné přihlášení</h3><span class="tag r">Screenshot máme</span>
     <p>Všichni kamarádi se přihlásí stejným účtem, ať nakupují kdekoli. Tady se rodí datová částice „profil zákazníka“, která pak putuje do CRM.</p>
     <dl><dt>Podklad</dt><dd>Screenshoty SSO máme, pošleme</dd></dl></div>
   </div>
@@ -336,9 +342,9 @@ footer{font-size:14px}
        <div class="card"><div style="height:11cqw;background:#e3dccf;border-radius:.8cqw"></div><b>Jazz na zámku</b><div class="lbl">21. 6. · Nádvoří</div><span>od 450 Kč</span></div>
       </div></div></div>
    </div>
-   <div><span class="no">Obrazovka 6</span><h3>Marketplace PLG group</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 6</span><h3>Marketplace PLG group</h3><span class="tag r">Screenshot máme</span>
     <p>Část kamarádů nakoupí na Marketplace. Ukazuje organický dosah: fanoušek akci najde mezi ostatními.</p>
-    <dl><dt>Podklad</dt><dd>Veřejný web, můžete procházet sami; screenshoty nákupního košíku dodáme</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Screenshoty výpisu akcí a nákupu z webu</dd></dl></div>
   </div>
 
   <div class="scr">
@@ -353,7 +359,7 @@ footer{font-size:14px}
        <div class="row" style="justify-content:space-between"><span class="chip">Přihlášen přes SSO</span><span class="btn">Zaplatit 3 780 Kč</span></div>
       </div></div></div>
    </div>
-   <div><span class="no">Obrazovka 7</span><h3>Prodejní widget na webu festivalu</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 7</span><h3>Prodejní widget na webu festivalu</h3><span class="tag r">Screenshot máme</span>
     <p>Druhá část kamarádů koupí přímo na webu festivalu. Widget se graficky přizpůsobí webu pořadatele (barvy, písmo, tlačítka). Varianty: vložený do stránky nebo pop-up po kliknutí na „Koupit vstupenky“.</p>
     <dl><dt>Podklad</dt><dd>Widget Studio, živý příklad na webu Positivus Festivalu (positivusfestival.com/en/tickets)</dd></dl></div>
   </div>
@@ -371,10 +377,10 @@ footer{font-size:14px}
       <div class="pcard"><b>Letní noc 2027</b><div style="color:#aaa">Třídenní · 2×</div><div class="qr" style="width:36cqw"></div></div>
       <div class="pcard" style="color:#aaa">Další akce pro tebe: Open air ve městě, 2. 8.</div></div></div>
    </div>
-   <div><span class="no">Obrazovky 8 a 9</span><h3>Aplikace pořadatele a „rub karty“: naše vlastní aplikace</h3><span class="tag r">8 Reálný produkt</span><span class="tag">9 Reálné, bez názvu</span>
+   <div><span class="no">Obrazovky 8 a 9</span><h3>Aplikace pořadatele a „rub karty“: naše vlastní aplikace</h3><span class="tag">8 Poptáváme</span><span class="tag">9 Poptáváme</span>
     <p><b>8:</b> vstupenky se všem hned uloží do aplikace pořadatele (venue app pořadatele, např. klubu nebo festivalu).</p>
     <p><b>9:</b> při VFX switchi (asi 3 s) se obraz otočí jako karta a na rubu je naše vlastní aplikace. Jde jen o doplňující informaci. Aplikace nemá oficiální název, takže ji nepojmenovávejte, stačí logo PLG. Při switchi není CRM overlay.</p>
-    <dl><dt>Podklad</dt><dd>Screenshoty venue aplikací máme, pošleme</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Poptáváme u týmu venue aplikací (8) a u týmu naší aplikace (9)</dd></dl></div>
   </div>
  </div>
 
@@ -393,10 +399,10 @@ footer{font-size:14px}
      <div class="pbtn">Zaplatit kartou nebo mobilem</div>
      <div style="text-align:center;color:#666;font-size:4cqw">Vstupenka se vytiskne a uloží do aplikace</div></div></div>
    </div>
-   <div><span class="no">Obrazovky 10 a 11</span><h3>Čtečka u brány a samoobslužný kiosek</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovky 10 a 11</span><h3>Čtečka u brány a samoobslužný kiosek</h3><span class="tag">10 Poptáváme</span><span class="tag r">11 Screenshot máme</span>
     <p><b>10:</b> ostraha naskenuje QR z mobilu a čtečka svítí zeleně. Funguje i offline a chrání proti padělkům a opakovanému vstupu.</p>
     <p><b>11:</b> kamarád bez lístku si ho za pár sekund koupí u kiosku.</p>
-    <dl><dt>Podklad</dt><dd>Kiosek: fotky a screenshoty máme. Čtečka: podklad doplníme.</dd><dt>VFX střihy</dt><dd>stejné obrazovky na festivalu, stadionu a v divadle</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Kiosek máme, čtečku poptáváme</dd><dt>VFX střihy</dt><dd>stejné obrazovky na festivalu, stadionu a v divadle</dd></dl></div>
   </div>
 
   <div class="scr">
@@ -409,7 +415,7 @@ footer{font-size:14px}
       <div class="g3"><div class="card"><div class="lbl">Uvnitř</div><div class="big">7 912</div></div><div class="card"><div class="lbl">Za poslední minutu</div><div class="big">146</div></div><div class="card"><div class="lbl">Odmítnuté skeny</div><div class="big">3</div></div></div>
       <div class="card flow"><span class="node t">Spouštěč: průchod turniketem</span><span class="arrow">→</span><span class="node">Poslat nabídku: voucher</span><span class="arrow">→</span><span class="node">Push v aplikaci</span><span class="particle"></span></div></div></div>
    </div>
-   <div><span class="no">Obrazovky 12 a 13</span><h3>Push s voucherem a živý čítač vstupů v CRM</h3><span class="tag r">12 Reálný produkt</span><span class="tag c">13 Filmová vizualizace</span>
+   <div><span class="no">Obrazovky 12 a 13</span><h3>Push s voucherem a živý čítač vstupů v CRM</h3><span class="tag">12 Poptáváme</span><span class="tag c">13 Vytvoří se</span>
     <p><b>12:</b> sken je potvrzený check-in. CRM má spouštěč „průchod turniketem“ a akce „poslat nabídku“ a „push notifikace“, takže voucher po vstupu je reálný mechanismus.</p>
     <p><b>13:</b> živý čítač vstupů je ve filmu vizualizace. V CRM dnes vstupenky a jejich stav jsou, ale takový dashboard ne.</p></div>
   </div>
@@ -428,9 +434,9 @@ footer{font-size:14px}
      <div style="display:flex;justify-content:space-between"><span>Limonáda</span><span>65 Kč</span></div>
      <div style="background:#e3f5ea;color:var(--ok);border-radius:3cqw;padding:5cqw;text-align:center;font-weight:700">Zaplaceno<br><span style="font-weight:400">Přilož telefon ✓</span></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 14</span><h3>Cashless terminál u stánku</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 14</span><h3>Cashless terminál u stánku</h3><span class="tag">Poptáváme</span>
     <p>Marek uplatní voucher, přiloží telefon a hned odchází. Formulace v textu: cashless pro jednorázové akce i stálé provozy. U jednorázových akcí jde o kontrolu financí externích obchodníků, u stálých provozů o propojení s ticketingem, aplikací a CRM.</p>
-    <dl><dt>Podklad</dt><dd>Video a fotky z MotoGP Brno, cashless video s Markem Ztraceným</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Video a fotky z MotoGP Brno máme, screenshot obrazovky terminálu poptáváme</dd></dl></div>
   </div>
   <div class="scr">
    <div class="shot">
@@ -441,7 +447,7 @@ footer{font-size:14px}
        <div class="card"><div class="lbl">Tržby barů · dnes po hodinách</div>
         <div class="bars"><i style="height:20%"></i><i style="height:34%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:71%"></i><i style="height:88%"></i></div></div></div></div></div>
    </div>
-   <div><span class="no">Obrazovka 15</span><h3>CRM: útrata obohatí profil, roste obrat baru</h3><span class="tag c">Filmová vizualizace</span>
+   <div><span class="no">Obrazovka 15</span><h3>CRM: útrata obohatí profil, roste obrat baru</h3><span class="tag c">Vytvoří se</span>
     <p>Datová částice z terminálu doletí do profilu zákazníka. Profil s nákupem, vstupem a útratou odpovídá 360° profilu v CRM. Graf tržeb barů je ve filmu vizualizace.</p></div>
   </div>
  </div>
@@ -460,9 +466,9 @@ footer{font-size:14px}
       <div class="pcard">Slosování o merch · <b>jsi v něm</b></div>
       <div class="pcard">Partner: −20 % na dopravu na festival</div></div></div>
    </div>
-   <div><span class="no">Obrazovka 16</span><h3>Aplikace pořadatele: úroveň a odměny</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 16</span><h3>Aplikace pořadatele: úroveň a odměny</h3><span class="tag">Poptáváme</span>
     <p>Díky útratě Marek dosáhne úrovně pro slosování o merch a ukáže telefon kamarádům. V CRM je věrnostní program s úrovněmi a spouštěčem „dosažena úroveň“. Venue aplikace umí notifikace, odměny a partnerské výhody.</p>
-    <dl><dt>Podklad</dt><dd>Screenshoty venue aplikací (kluby, arény)</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Poptáváme u týmu venue aplikací</dd></dl></div>
   </div>
  </div>
 
@@ -481,7 +487,7 @@ footer{font-size:14px}
     <div class="phone" style="width:min(100%,200px)"><div class="notch"><span>9:12</span><span>●●●</span></div>
      <div class="ps" style="background:#fff"><b>Marku, díky za Letní noc!</b><div>Ročník 2028 pro tebe otevíráme dřív.</div><div class="pcard" style="text-align:center;border-style:dashed"><div style="color:#666;font-size:4cqw">tvůj kód</div><b style="font-size:7cqw">NOC28-MAREK</b><div>−15 %</div></div><div class="pbtn">Koupit dřív</div></div></div>
    </div>
-   <div><span class="no">Obrazovka 17</span><h3>AI remarketing a osobní e-mail se slevou</h3><span class="tag">Reálné, upravené pro film</span>
+   <div><span class="no">Obrazovka 17</span><h3>AI remarketing a osobní e-mail se slevou</h3><span class="tag c">Vytvoří se</span>
     <p>Den po akci zadá pořadatel AI asistentovi pokyn a Markovi přijde osobní e-mail s kódem. Segment podle nákupu, vstupu a útraty, automatizace a e-mail jsou reálné části CRM. Zadání celé kampaně jednou větou je filmová zkratka.</p></div>
   </div>
  </div>
@@ -497,13 +503,13 @@ footer{font-size:14px}
      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw"><div class="pcard" style="padding:3cqw">Jednodenní<br><b>990 Kč</b></div><div class="pcard" style="padding:3cqw;border-color:var(--ua)">Třídenní<br><b>1 890 Kč</b></div><div class="pcard" style="padding:3cqw">VIP<br><b>3 490 Kč</b></div><div class="pcard" style="padding:3cqw">Parkování<br><b>250 Kč</b></div></div>
      <div style="display:flex;justify-content:space-between"><span>Celkem</span><b>1 890 Kč</b></div><div class="pbtn">Platba kartou</div></div></div>
    </div>
-   <div><span class="no">Obrazovka 18</span><h3>Pokladna</h3><span class="tag r">Reálný produkt</span>
+   <div><span class="no">Obrazovka 18</span><h3>Pokladna</h3><span class="tag">Poptáváme</span>
     <p>Pokladna je ve finále jedním z kanálů na orbitu kolem SSO. Stačí krátký záběr nebo ikona.</p>
-    <dl><dt>Podklad</dt><dd>Doplníme screenshot pokladního rozhraní</dd></dl></div>
+    <dl><dt>Podklad</dt><dd>Screenshot pokladního rozhraní poptáváme</dd></dl></div>
   </div>
   <div class="scr">
    <div class="shot"><p class="small" style="margin:0;color:#111;align-self:center">Master dashboard je nahoře na stránce jako hlavní obrázek.</p></div>
-   <div><span class="no">Master dashboard</span><h3>Celý ekosystém na jednom místě</h3><span class="tag c">Filmová vizualizace</span>
+   <div><span class="no">Master dashboard</span><h3>Celý ekosystém na jednom místě</h3><span class="tag c">Vytvoří se</span>
     <p>Kamera odjede a ukáže SSO uprostřed, kolem něj kanály Aplikace, Marketplace, Widgety, Kiosky, Pokladny a Cashless. Dashboard CRM je ve vývoji, proto jde o vizualizaci.</p>
     <p><b>Advertising Services</b>: newsletter, sociální sítě, bannery na webu, digitální kampaně a PR. Po aktivaci graf prodejů zrychlí, ale <b>kapacitu nepřekročí ani jí nedosáhne</b>.</p></div>
   </div>
@@ -513,24 +519,30 @@ footer{font-size:14px}
 
 <section class="band plane" id="podklady">
 <div class="in">
- <h2>Co máme k dispozici a co ještě dodáme</h2>
- <p>Reálné podklady pošleme zvlášť ke každé obrazovce. Screenshoty z CRM pocházejí z demo prostředí bez skutečných zákaznických dat.</p>
+ <h2>Stav podkladů: 7 máme, 7 poptáváme, 5 se rozhoduje</h2>
+ <p>Screenshoty z CRM pocházejí z demo prostředí bez skutečných zákaznických dat. Tabulku průběžně aktualizujeme.</p>
  <div class="tw"><table class="stack">
-  <thead><tr><th>Modul</th><th>Obrazovky</th><th>Stav produktu</th><th>Podklad</th></tr></thead>
+  <thead><tr><th>Č.</th><th>Obrazovka</th><th>Stav</th><th>Zdroj</th></tr></thead>
   <tbody>
-   <tr><td>Partnerský portál</td><td>1</td><td class="st">Reálný</td><td>Video založení akce, screenshoty doplníme</td></tr>
-   <tr><td>CRM (kontakty, kampaně, segmenty, e-maily, věrnost)</td><td>2, 3, 4, 15, 17</td><td class="st">Reálný</td><td>Demo prostředí a popis funkcí, AI videa ze Sport Alive</td></tr>
-   <tr><td>AI asistent v CRM</td><td>2, 17</td><td class="st">Reálný, ve filmu zkrácený</td><td>Dnes pomáhá se segmenty; celé kampaně jsou zkratka</td></tr>
-   <tr><td>SSO identita</td><td>5</td><td class="st">Reálný</td><td>Screenshoty máme</td></tr>
-   <tr><td>Marketplace PLG group</td><td>6</td><td class="st">Reálný</td><td>Veřejný web, nákupní proces dodáme</td></tr>
-   <tr><td>Prodejní widget (Widget Studio)</td><td>7</td><td class="st">Reálný</td><td>Prezentace Widget 2.0, živý příklad Positivus Festival</td></tr>
-   <tr><td>Aplikace pořadatele (venue apps)</td><td>8, 12, 16</td><td class="st">Reálný</td><td>Screenshoty klubových aplikací</td></tr>
-   <tr><td>Vlastní aplikace PLG</td><td>9</td><td class="st">Reálný, bez názvu</td><td>Jen logo PLG, nepojmenovávat</td></tr>
-   <tr><td>Čtečka</td><td>10</td><td class="st">Reálný</td><td>Doplníme</td></tr>
-   <tr><td>Samoobslužný kiosek</td><td>11</td><td class="st">Reálný</td><td>Fotky a screenshoty máme</td></tr>
-   <tr><td>Cashless</td><td>14</td><td class="st">Reálný</td><td>Video a fotky z MotoGP Brno, video s Markem Ztraceným</td></tr>
-   <tr><td>Pokladna</td><td>18</td><td class="st">Reálný</td><td>Doplníme</td></tr>
-   <tr><td>Živé vstupy, graf tržeb, master dashboard</td><td>13, 15, MD</td><td class="st">Vizualizace</td><td>Mockupy na této stránce</td></tr>
+   <tr><td>1</td><td>Partnerský portál: založení akce</td><td class="st">Screenshot máme</td><td>Snímky z videa</td></tr>
+   <tr><td>2</td><td>AI asistent navrhne kampaň</td><td class="st">Vytvoří se</td><td>Reálné AI v segmentech, nebo koncept CRM týmu</td></tr>
+   <tr><td>3</td><td>CRM: scénář kampaně</td><td class="st">Screenshot máme</td><td>Demo prostředí CRM</td></tr>
+   <tr><td>4</td><td>Newsletter v mobilu</td><td class="st">Screenshot máme</td><td>Reálný newsletter</td></tr>
+   <tr><td>5</td><td>SSO přihlášení</td><td class="st">Screenshot máme</td><td>Máme</td></tr>
+   <tr><td>6</td><td>Marketplace</td><td class="st">Screenshot máme</td><td>Veřejný web</td></tr>
+   <tr><td>7</td><td>Widget na webu pořadatele</td><td class="st">Screenshot máme</td><td>Widget Studio, živý web pořadatele</td></tr>
+   <tr><td>8</td><td>Aplikace pořadatele: vstupenky</td><td class="st">Poptáváme</td><td>Tým venue aplikací</td></tr>
+   <tr><td>9</td><td>Naše vlastní aplikace (bez názvu)</td><td class="st">Poptáváme</td><td>Tým aplikace PLG</td></tr>
+   <tr><td>10</td><td>Čtečka</td><td class="st">Poptáváme</td><td>Tým odbavení</td></tr>
+   <tr><td>11</td><td>Samoobslužný kiosek</td><td class="st">Screenshot máme</td><td>Máme</td></tr>
+   <tr><td>12</td><td>Push s voucherem po vstupu</td><td class="st">Poptáváme</td><td>Tým venue aplikací</td></tr>
+   <tr><td>13</td><td>Živý čítač vstupů v CRM</td><td class="st">Vytvoří se</td><td>V produktu není</td></tr>
+   <tr><td>14</td><td>Cashless terminál</td><td class="st">Poptáváme</td><td>Tým cashless</td></tr>
+   <tr><td>15</td><td>Profil a tržby baru v CRM</td><td class="st">Vytvoří se</td><td>Profil v CRM existuje, graf tržeb ne</td></tr>
+   <tr><td>16</td><td>Aplikace: úroveň a odměny</td><td class="st">Poptáváme</td><td>Tým venue aplikací</td></tr>
+   <tr><td>17</td><td>AI remarketing</td><td class="st">Vytvoří se</td><td>Jako u obrazovky 2</td></tr>
+   <tr><td>18</td><td>Pokladna</td><td class="st">Poptáváme</td><td>Tým pokladen</td></tr>
+   <tr><td>MD</td><td>Master dashboard</td><td class="st">Vytvoří se</td><td>Dashboard CRM je ve vývoji</td></tr>
   </tbody></table></div>
 </div>
 </section>
