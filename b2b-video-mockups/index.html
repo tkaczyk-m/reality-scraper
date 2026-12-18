@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockupy pro B2B film</title>
+<meta name="claude:search" content="Podklad pro agenturu k produktovému B2B filmu: mapa produktového ekosystému podle scénáře, obsahové mockupy osmnácti obrazovek a master dashboardu, stav reálných podkladů a otevřené body. Stránka s časovou osou, kreslenými obrazovkami webu, mobilu, kiosku a terminálu a přehledovou tabulkou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ef);--mute:light-dark(#5b5b58,#b4b4ae);
+--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#c4c4bf,#3c3c39);--hi:#ffe600;
+--ui:light-dark(#ffffff,#f7f7f5);--uink:#16181d;--umute:#6b7079;--uline:#e3e5e9;--usoft:#f3f4f6;--ua:#2449e8;--ok:#1d9a5b;--warn:#d9480f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+.scroll{overflow-x:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:600;margin:0 0 16px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;font-weight:600;margin:0 0 12px}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 8px}
+.kpi b{display:block;font-size:44px;line-height:1;font-weight:600}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hl b{background:var(--hi);color:#111;padding:2px 8px;display:inline-block}
+.todo{border-left:3px solid var(--ink);padding:4px 0 4px 14px;margin-top:18px}
+.todo li{margin-bottom:4px}
+.todo ul{margin:6px 0 0;padding-left:18px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--plane);outline:none}
+.plane{background:var(--plane)}
+/* timeline */
+.tl{display:flex;width:100%;margin-top:18px;border:1px solid var(--ink)}
+.tl div{padding:10px 8px;border-right:1px solid var(--ink);font-size:14px;line-height:1.3}
+.tl div:last-child{border-right:0}
+.tl div b{display:block;font-size:13px;font-weight:600}
+.tl .anim{background:var(--hi);color:#111}
+.tlk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.tlk i{display:inline-block;width:14px;height:14px;background:var(--hi);vertical-align:-2px;margin-right:6px;border:1px solid #111}
+@media(max-width:700px){.tl{flex-direction:column}.tl div{width:100%!important;border-right:0;border-bottom:1px solid var(--ink)}}
+/* phases & screens */
+.ph{margin-top:44px}
+.ph>header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:8px}
+.ph>header h3{font-size:24px}
+.ph>header .t{font-variant-numeric:tabular-nums;color:var(--mute)}
+.vo{font-style:italic;color:var(--mute);max-width:80ch;margin-bottom:18px}
+.scr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.scr.ph1{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.scr .shot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:20px;background:var(--plane)}
+@media(max-width:760px){.scr,.scr.ph1{grid-template-columns:minmax(0,1fr)}}
+.no{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;margin:4px 6px 8px 0}
+.tag.r{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.c{border-style:dashed}
+.tag.a{background:var(--hi);color:#111;border-color:#111}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+/* devices */
+.web,.phone,.term,.kiosk{container-type:inline-size;background:var(--ui);color:var(--uink);font-family:Inter,"Hanken Grotesk",system-ui,sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.web{width:100%;border-radius:10px;overflow:hidden;border:1px solid #9a9a95}
+.chrome{display:flex;align-items:center;gap:1.2cqw;padding:1.3cqw 1.8cqw;background:#e9e9e6;border-bottom:1px solid #d0d0cc;font-size:1.7cqw;color:#555}
+.chrome i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#c9c9c4;display:block}
+.chrome span{margin-left:1.5cqw;background:#fff;border-radius:99px;padding:.4cqw 2cqw;flex:1;white-space:nowrap;overflow:hidden}
+.app{display:grid;grid-template-columns:17cqw minmax(0,1fr);font-size:1.9cqw;line-height:1.35;min-height:52cqw}
+.side{background:#14171f;color:#c9ccd3;padding:2cqw 1.6cqw;display:flex;flex-direction:column;gap:.9cqw}
+.side b{color:#fff;font-size:2.2cqw;margin-bottom:1.2cqw}
+.side span{padding:.6cqw 1cqw;border-radius:.8cqw}
+.side span.on{background:#2a2f3b;color:#fff}
+.main{padding:2.4cqw 2.6cqw;display:flex;flex-direction:column;gap:1.6cqw;background:#fafafa}
+.main h4{margin:0;font-size:2.8cqw;font-weight:600}
+.row{display:flex;gap:1.4cqw;align-items:center;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--uline);border-radius:1cqw;padding:1.6cqw}
+.lbl{color:var(--umute);font-size:1.6cqw}
+.fld{border:1px solid var(--uline);border-radius:.8cqw;padding:.9cqw 1.2cqw;background:#fff}
+.btn{display:inline-block;background:var(--ua);color:#fff;border-radius:.8cqw;padding:.9cqw 1.8cqw;font-weight:600}
+.btn.g{background:#fff;color:var(--uink);border:1px solid var(--uline)}
+.chip{display:inline-block;background:var(--usoft);border-radius:99px;padding:.3cqw 1.2cqw;font-size:1.6cqw}
+.chip.ok{background:#e3f5ea;color:var(--ok)}
+.chip.a{background:#e6ebff;color:var(--ua)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2cqw}
+.big{font-size:3.6cqw;font-weight:700;line-height:1.1}
+.ai{background:#101420;color:#e8eaf2;border-radius:1.2cqw;padding:1.8cqw}
+.ai .q{background:#2449e8;color:#fff;border-radius:1cqw;padding:1cqw 1.4cqw;align-self:flex-end;max-width:80%}
+.ai .a{background:#1f2536;border-radius:1cqw;padding:1.2cqw 1.4cqw;max-width:92%}
+.particle{display:inline-block;width:1.8cqw;height:1.8cqw;border-radius:50%;background:var(--hi);box-shadow:0 0 0 .6cqw rgba(255,230,0,.35),0 0 3cqw .6cqw rgba(255,230,0,.55);vertical-align:middle}
+.flow{display:flex;align-items:center;gap:1cqw;flex-wrap:wrap}
+.node{border:1px solid var(--uline);background:#fff;border-radius:1cqw;padding:1cqw 1.4cqw}
+.node.t{border-color:var(--ua);color:var(--ua)}
+.arrow{color:var(--umute)}
+.bars{display:flex;align-items:flex-end;gap:.8cqw;height:14cqw;border-bottom:1px solid var(--uline);position:relative}
+.bars i{flex:1;background:var(--ua);border-radius:.4cqw .4cqw 0 0;display:block}
+.bars i.s{background:#9fb0f5}
+/* phone */
+.phone{flex:none;width:min(100%,215px);aspect-ratio:9/19;border-radius:34px;border:8px solid #15161a;overflow:hidden;display:flex;flex-direction:column;line-height:1.3}
+.phone>*{font-size:5.4cqw}
+.notch{height:7cqw;display:flex;justify-content:space-between;align-items:center;padding:0 6cqw;font-size:4.2cqw;font-weight:600;flex:none}
+.ps{flex:1;display:flex;flex-direction:column;gap:3cqw;padding:3cqw 5cqw 5cqw;background:#f6f6f7;overflow:hidden}
+.ps.dark{background:#111318;color:#f1f1f1}
+.ps h5{margin:0;font-size:7cqw;line-height:1.1}
+.pbtn{background:var(--ua);color:#fff;text-align:center;border-radius:3cqw;padding:3cqw;font-weight:600}
+.pcard{background:#fff;border-radius:4cqw;padding:4cqw;border:1px solid var(--uline)}
+.dark .pcard{background:#1f2229;border-color:#2c3039}
+.push{background:rgba(255,255,255,.92);border-radius:4cqw;padding:3.4cqw 4cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);color:#111}
+.push small{display:block;color:#666;font-size:4cqw}
+.qr{width:46cqw;aspect-ratio:1;margin:2cqw auto;background:
+ conic-gradient(from 90deg at 30% 30%,#111 25%,transparent 0) 0 0/22% 22%,
+ conic-gradient(#111 25%,transparent 0 50%,#111 0 75%,transparent 0) 0 0/16% 16%;border:3cqw solid #fff;outline:1px solid #ddd}
+.lock{background:linear-gradient(#3a4a6b,#1b2233);color:#fff}
+/* terminals */
+.term{width:min(100%,230px);border-radius:22px;border:10px solid #23252b;border-bottom-width:28px;line-height:1.3;overflow:hidden}
+.term>*{font-size:6cqw}
+.kiosk{width:min(100%,300px);border-radius:14px;border:14px solid #2b2e35;border-bottom-width:60px;line-height:1.3;overflow:hidden;position:relative}
+.kiosk>*{font-size:4.6cqw}
+.kiosk::after{content:"";position:absolute;left:35%;right:35%;bottom:-40px;height:12px;background:#111;border-radius:4px}
+.scan{width:min(100%,200px);border-radius:26px;border:10px solid #2d3038;border-top-width:30px;container-type:inline-size;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.scan>*{font-size:6.4cqw}
+.green{background:#14a44d;color:#fff;text-align:center;padding:10cqw 6cqw;display:flex;flex-direction:column;gap:3cqw;align-items:center}
+.green .ok{width:30cqw;aspect-ratio:1;border-radius:50%;border:2.4cqw solid #fff;display:grid;place-items:center;font-size:16cqw;font-weight:700}
+/* orbit */
+.orbit{position:relative;aspect-ratio:1;width:min(100%,46cqw);margin:auto}
+.orbit .c{position:absolute;inset:36%;border-radius:50%;background:#101420;color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:2.2cqw}
+.orbit .ring{position:absolute;inset:8%;border:1px dashed #b9c0cf;border-radius:50%}
+.orbit .n{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--uline);border-radius:99px;padding:.6cqw 1.3cqw;font-size:1.7cqw;white-space:nowrap}
+.cap{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}
+.cap span{position:absolute;right:0;top:.3cqw;font-size:1.5cqw;color:var(--warn)}
+/* inventory */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.st{white-space:nowrap}
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.open div{background:var(--bg);padding:18px}
+.open div.k{background:var(--hi);color:#111}
+.open h3{font-size:18px}
+footer{font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.particle{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.25)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="in hero">
+ <div>
+  <p class="small mute">PLG group · B2B produktový film 1:50 · podklad pro Heroes Prague · podle scénáře v4 · 18. 12. 2026</p>
+  <h1>18 obrazovek produktu podle scénáře</h1>
+  <p>Ke každé obrazovce ze scénáře je tu obsahový mockup: co na ní je, jaké má prvky a popisky a jaká data ukazuje. U každé je také vyznačeno, jestli jde o reálný produkt, nebo o filmovou zkratku. Vizuální styl je na vás. Mockupy jsou záměrně neutrální, aby šly překreslit do vašeho vizuálního klíče.</p>
+  <div class="kpis">
+   <div class="kpi"><b>18 + 1</b><span>produktových obrazovek + master dashboard</span></div>
+   <div class="kpi hl"><b>9</b><span>obrazovek pro animatik 0:00–0:28 (do 22. 12.)</span></div>
+   <div class="kpi"><b>13</b><span>obrazovek stojí na reálném produktu</span></div>
+  </div>
+  <div class="todo">
+   <b>Co od vás potřebujeme</b>
+   <ul>
+    <li>Pro první část animatiku (prolog a nákup) vyjděte z obrazovek 1–9.</li>
+    <li>Ke každé obrazovce s označením „Reálný produkt“ vám pošleme screenshoty nebo demo přístup. Napište, kterou potřebujete nejdřív.</li>
+    <li>Graf u Advertising Services nesmí dosáhnout vyprodání (viz otevřené body).</li>
+   </ul>
+  </div>
+ </div>
+ <div class="web" aria-label="Mockup: master dashboard">
+  <div class="chrome"><i></i><i></i><i></i><span>crm.plg · Přehled ekosystému</span></div>
+  <div class="app" style="min-height:0">
+   <div class="side"><b>PLG CRM</b><span class="on">Přehled</span><span>Kontakty</span><span>Kampaně</span><span>Segmenty</span><span>Vstupenky</span><span>Věrnost</span><span>Partneři</span></div>
+   <div class="main">
+    <div class="row" style="justify-content:space-between"><h4>Festival Letní noc 2027</h4><span class="chip ok">Prodej běží</span></div>
+    <div class="g2" style="align-items:center">
+     <div class="orbit">
+      <div class="ring"></div><div class="c">SSO<br>identita</div>
+      <span class="n" style="left:50%;top:6%">Aplikace</span>
+      <span class="n" style="left:90%;top:30%">Marketplace</span>
+      <span class="n" style="left:90%;top:70%">Widgety</span>
+      <span class="n" style="left:50%;top:94%">Kiosky</span>
+      <span class="n" style="left:10%;top:70%">Pokladny</span>
+      <span class="n" style="left:10%;top:30%">Cashless</span>
+     </div>
+     <div style="display:flex;flex-direction:column;gap:1.2cqw">
+      <div class="card"><div class="lbl">Prodáno / kapacita</div><div class="big">10 420 / 12 000</div></div>
+      <div class="card"><div class="lbl">Prodeje po aktivaci Advertising Services</div>
+       <div class="bars" style="height:11cqw"><div class="cap" style="bottom:100%"><span>Kapacita</span></div>
+        <i class="s" style="height:22%"></i><i class="s" style="height:28%"></i><i class="s" style="height:33%"></i><i class="s" style="height:38%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:80%"></i><i style="height:87%"></i></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<p class="in small mute" style="margin-top:14px">Všechna jména, akce a čísla v mockupech jsou ukázková.</p>
+</section>
+
+<nav class="scroll" aria-label="Sekce">
+ <a href="#mapa">Mapa filmu</a><a href="#f0">0 Prolog</a><a href="#f1">1 Nákup</a><a href="#f2">2 Vstup</a><a href="#f3">3 Cashless</a><a href="#f4">4 Aplikace</a><a href="#f5">5 CRM &amp; AI</a><a href="#f6">6 Ekosystém</a><a href="#podklady">Podklady</a><a href="#body">Otevřené body</a>
+</nav>
+
+<section class="band plane" id="mapa">
+<div class="in">
+ <h2>Film má sedm částí a do animatiku jdou první dvě</h2>
+ <p>Šířka bloku odpovídá stopáži ze scénáře v4. Datová částice ze SSO identity prochází všemi částmi a v každé končí v CRM.</p>
+ <div class="tl">
+  <div class="anim" style="width:9.1%"><b>0:00</b>Prolog</div>
+  <div class="anim" style="width:16.4%"><b>0:10</b>Objevení a nákup</div>
+  <div style="width:18.2%"><b>0:28</b>Vstup a odbavení</div>
+  <div style="width:15.5%"><b>0:48</b>Cashless</div>
+  <div style="width:10.9%"><b>1:05</b>Aplikace</div>
+  <div style="width:13.6%"><b>1:17</b>CRM a AI</div>
+  <div style="width:16.4%"><b>1:32–1:50</b>Ekosystém a Advertising</div>
+ </div>
+ <div class="tlk"><span><i></i>první část animatiku, termín úterý 22. 12.</span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+ <h2>Obrazovky podle částí scénáře</h2>
+ <p class="small mute">Štítky: <span class="tag r">Reálný produkt</span> existuje a dodáme podklad · <span class="tag">Reálné, upravené pro film</span> produkt existuje, ve filmu je zkrácený · <span class="tag c">Filmová vizualizace</span> v produktu takto nevypadá, slouží příběhu</p>
+
+ <!-- PHASE 0 -->
+ <div class="ph" id="f0">
+  <header><h3>0 · Prolog: Partnerský portál a AI</h3><span class="t">0:00–0:10</span><span class="tag a">Animatik</span></header>
+  <p class="vo">„Založte akci během pár minut. Náš AI asistent navrhne ideální kampaně a propojí vás s celým ekosystémem.“</p>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>partner portál · Nová akce</span></div>
+     <div class="app"><div class="side"><b>Partnerský portál</b><span>Akce</span><span class="on">Nová akce</span><span>Prodeje</span><span>Vyúčtování</span><span>Widgety</span></div>
+      <div class="main"><div class="row" style="justify-content:space-between"><h4>Nová akce</h4><span class="lbl">Krok 3 ze 4 · Ceny a kapacita</span></div>
+       <div class="g2"><div><div class="lbl">Název akce</div><div class="fld">Festival Letní noc 2027</div></div><div><div class="lbl">Místo konání</div><div class="fld">Areál Výstaviště</div></div>
+       <div><div class="lbl">Datum</div><div class="fld">16.–18. 7. 2027</div></div><div><div class="lbl">Kapacita</div><div class="fld">12 000</div></div></div>
+       <div class="card"><div class="row" style="justify-content:space-between"><b>Kategorie vstupenek</b><span class="lbl">+ Přidat</span></div>
+        <div class="row" style="justify-content:space-between;margin-top:1cqw"><span>Třídenní vstupenka</span><span>1 890 Kč</span></div>
+        <div class="row" style="justify-content:space-between"><span>Jednodenní vstupenka</span><span>990 Kč</span></div></div>
+       <div class="row" style="justify-content:flex-end"><span class="btn g">Uložit koncept</span><span class="btn">Publikovat akci</span></div></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 1</span><h3>Partnerský portál: založení akce</h3><span class="tag r">Reálný produkt</span>
+    <p>Pořadatel vyplní název, místo, termín, kapacitu a kategorie vstupenek a klikne na <b>Publikovat akci</b>. Pro animatik stačí poslední krok a klik na publikování.</p>
+    <dl><dt>Podklad</dt><dd>Video založení akce v portálu, screenshoty doplníme</dd><dt>Klíčový moment</dt><dd>Klik na „Publikovat“ a akce se objeví v CRM</dd></dl></div>
+  </div>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>crm.plg · Kampaně · AI asistent</span></div>
+     <div class="app"><div class="side"><b>PLG CRM</b><span>Přehled</span><span>Kontakty</span><span class="on">Kampaně</span><span>Segmenty</span><span>E-maily</span></div>
+      <div class="main"><h4>AI asistent</h4>
+       <div class="ai" style="display:flex;flex-direction:column;gap:1.2cqw">
+        <div class="q">Navrhni kampaň na Festival Letní noc 2027 pro naše kontakty.</div>
+        <div class="a"><b>Návrh kampaně</b><br>Segment: návštěvníci ročníků 2025–2026 a odběratelé newsletteru · <b>18 240 kontaktů</b><br>Kanál: e-mail + push v aplikaci<br>Odeslání: úterý 10:00, připomínka po 3 dnech těm, kdo neotevřeli</div>
+        <div class="row"><span class="btn">Schválit a odeslat</span><span class="btn g" style="background:transparent;color:#e8eaf2;border-color:#3a4258">Upravit</span></div>
+       </div></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 2</span><h3>CRM: AI asistent navrhne kampaň</h3><span class="tag">Reálné, upravené pro film</span>
+    <p>AI asistent v CRM dnes pomáhá skládat a vysvětlovat pravidla segmentů. Návrh celé kampaně jedním dotazem je ve filmu zkratka. Ukazujte vlastní databázi pořadatele, ne kontakty PLG.</p>
+    <dl><dt>Podklad</dt><dd>AI videa z CRM (Sport Alive), demo CRM</dd><dt>Klíčový moment</dt><dd>Pořadatel kampaň schválí a odešle ze svého CRM</dd></dl></div>
+  </div>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>crm.plg · Kampaně · Scénář</span></div>
+     <div class="app"><div class="side"><b>PLG CRM</b><span>Přehled</span><span>Kontakty</span><span class="on">Kampaně</span><span>Segmenty</span><span>E-maily</span></div>
+      <div class="main"><div class="row" style="justify-content:space-between"><h4>Letní noc 2027: start prodeje</h4><span class="lbl">1 Info · 2 Spouštěč · <b>3 Scénář</b> · 4 Kontrola</span></div>
+       <div class="card flow"><span class="node t">Ruční spuštění</span><span class="arrow">→</span><span class="node">Odeslat e-mail</span><span class="arrow">→</span><span class="node">Počkat 3 dny</span><span class="arrow">→</span><span class="node">Podmínka: neotevřel</span><span class="arrow">→</span><span class="node">Push notifikace</span></div>
+       <div class="row"><span class="particle"></span><span class="lbl">SSO identita připravena sbírat data o nákupech</span></div>
+       <div class="row" style="justify-content:flex-end"><span class="btn g">Spustit test</span><span class="btn">Aktivovat</span></div></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 3</span><h3>CRM: scénář kampaně a start SSO částice</h3><span class="tag r">Reálný produkt</span>
+    <p>Vizuální editor automatizací: spouštěč, čekání, podmínka a akce (e-mail, push, SMS, štítek, věrnostní body). Na tuhle obrazovku navazuje VFX přechod: z monitoru vyletí datová částice.</p>
+    <dl><dt>Podklad</dt><dd>Screenshoty editoru scénářů z demo prostředí CRM</dd></dl></div>
+  </div>
+ </div>
+
+ <!-- PHASE 1 -->
+ <div class="ph" id="f1">
+  <header><h3>1 · Objevení a nákup</h3><span class="t">0:10–0:28</span><span class="tag a">Animatik</span></header>
+  <p class="vo">„Získejte silný organický dosah a prodávejte všude – na svém webu i v našem Marketplace. Rychlý nákup přes SSO přímo do mobilu vašeho zákazníka. A navíc – to samé umí i naše vlastní aplikace.“</p>
+
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="phone"><div class="notch lock"><span>18:42</span><span>●●●</span></div>
+     <div class="ps lock" style="justify-content:flex-start;padding-top:10cqw">
+      <div style="text-align:center;font-size:16cqw;font-weight:300;line-height:1">18:42</div>
+      <div class="push"><small>Mail · teď</small><b>Letní noc 2027: prodej právě začal</b><br>Lineup je venku. Vstupenky za první vlnu cen jen do neděle.</div>
+     </div></div>
+    <div class="phone"><div class="notch"><span>18:43</span><span>●●●</span></div>
+     <div class="ps" style="background:#fff">
+      <div style="background:#101420;color:#fff;border-radius:3cqw;padding:6cqw 4cqw"><b style="font-size:7cqw">Letní noc 2027</b><br>16.–18. 7. · Výstaviště</div>
+      <div>Ahoj Marku, prodej startuje. Jako stálý návštěvník máš přednostní přístup k první vlně cen.</div>
+      <div class="pbtn">Koupit vstupenky</div>
+      <div class="lbl" style="font-size:4cqw">Odesláno z CRM pořadatele</div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 4</span><h3>Newsletter: notifikace a otevřený e-mail</h3><span class="tag r">Reálný produkt</span>
+    <p>E-mail je postavený v drag-and-drop editoru CRM a odešle ho kampaň z obrazovky 3. Marek ho otevře u stolu s kamarády.</p>
+    <dl><dt>Podklad</dt><dd>Editor e-mailů v CRM, příklady reálných newsletterů</dd></dl></div>
+  </div>
+
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="phone"><div class="notch"><span>18:44</span><span>●●●</span></div>
+     <div class="ps" style="background:#fff;justify-content:center">
+      <h5 style="text-align:center">Přihlášení</h5>
+      <div style="text-align:center;color:#666">Jeden účet pro všechny akce a aplikace</div>
+      <div class="fld" style="border-radius:3cqw;padding:3cqw">marek@example.cz</div>
+      <div class="pbtn">Pokračovat</div>
+      <div style="text-align:center;color:#666">nebo</div>
+      <div class="pcard" style="text-align:center;padding:3cqw">Pokračovat přes Google</div>
+      <div class="pcard" style="text-align:center;padding:3cqw">Pokračovat přes Apple</div>
+      <div style="text-align:center"><span class="particle" style="width:5cqw;height:5cqw"></span></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 5</span><h3>SSO: jednotné přihlášení</h3><span class="tag r">Reálný produkt</span>
+    <p>Všichni kamarádi se přihlásí stejným účtem, ať nakupují kdekoli. Tady se rodí datová částice „profil zákazníka“, která pak putuje do CRM.</p>
+    <dl><dt>Podklad</dt><dd>Screenshoty SSO máme, pošleme</dd></dl></div>
+  </div>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>marketplace PLG group · Festivaly</span></div>
+     <div style="font-size:1.9cqw;line-height:1.35;padding:2.4cqw;display:flex;flex-direction:column;gap:1.6cqw;background:#fafafa;min-height:48cqw">
+      <div class="row" style="justify-content:space-between"><b style="font-size:2.6cqw">PLG group</b><div class="fld" style="flex:1;max-width:50%">Hledat akce, umělce, místa</div><span class="chip">Marek ✓ přihlášen</span></div>
+      <div class="row"><span class="chip a">Festivaly</span><span class="chip">Koncerty</span><span class="chip">Sport</span><span class="chip">Divadlo</span><span class="chip">Léto 2027</span></div>
+      <div class="g3">
+       <div class="card" style="border-color:var(--ua)"><div style="height:11cqw;background:#101420;border-radius:.8cqw"></div><b>Letní noc 2027</b><div class="lbl">16.–18. 7. · Výstaviště</div><div class="row" style="justify-content:space-between"><span>od 990 Kč</span><span class="btn">Koupit</span></div></div>
+       <div class="card"><div style="height:11cqw;background:#cfd5e3;border-radius:.8cqw"></div><b>Open air ve městě</b><div class="lbl">2. 8. · Letní scéna</div><span>od 650 Kč</span></div>
+       <div class="card"><div style="height:11cqw;background:#e3dccf;border-radius:.8cqw"></div><b>Jazz na zámku</b><div class="lbl">21. 6. · Nádvoří</div><span>od 450 Kč</span></div>
+      </div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 6</span><h3>Marketplace PLG group</h3><span class="tag r">Reálný produkt</span>
+    <p>Část kamarádů nakoupí na Marketplace. Ukazuje organický dosah: fanoušek akci najde mezi ostatními.</p>
+    <dl><dt>Podklad</dt><dd>Veřejný web, můžete procházet sami; screenshoty nákupního košíku dodáme</dd></dl></div>
+  </div>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>letninoc.cz/vstupenky</span></div>
+     <div style="font-size:1.9cqw;line-height:1.35;background:#1d1230;color:#fff;min-height:48cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:1.6cqw">
+      <div class="row" style="justify-content:space-between"><b style="font-size:3cqw">LETNÍ NOC</b><span>Lineup · Program · <u>Vstupenky</u> · Info</span></div>
+      <div style="background:#fff;color:var(--uink);border-radius:1.2cqw;padding:2cqw;display:flex;flex-direction:column;gap:1.2cqw;border:2px dashed var(--hi)">
+       <div class="row" style="justify-content:space-between"><b>Vstupenky</b><span class="lbl">Prodejní widget · vložený na webu festivalu</span></div>
+       <div class="row" style="justify-content:space-between"><span>Třídenní vstupenka</span><span>1 890 Kč</span><span class="fld">− 2 +</span></div>
+       <div class="row" style="justify-content:space-between"><span>Jednodenní vstupenka</span><span>990 Kč</span><span class="fld">− 0 +</span></div>
+       <div class="row" style="justify-content:space-between"><span class="chip">Přihlášen přes SSO</span><span class="btn">Zaplatit 3 780 Kč</span></div>
+      </div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 7</span><h3>Prodejní widget na webu festivalu</h3><span class="tag r">Reálný produkt</span>
+    <p>Druhá část kamarádů koupí přímo na webu festivalu. Widget se graficky přizpůsobí webu pořadatele (barvy, písmo, tlačítka). Varianty: vložený do stránky nebo pop-up po kliknutí na „Koupit vstupenky“.</p>
+    <dl><dt>Podklad</dt><dd>Widget Studio, živý příklad na webu Positivus Festivalu (positivusfestival.com/en/tickets)</dd></dl></div>
+  </div>
+
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="phone"><div class="notch"><span>18:47</span><span>●●●</span></div>
+     <div class="ps">
+      <h5>Moje vstupenky</h5>
+      <div class="pcard"><b>Letní noc 2027</b><div style="color:#666">Třídenní vstupenka · 16.–18. 7.</div><div class="qr"></div><div style="text-align:center;color:#666;font-size:4.2cqw">Vstupenka 1 ze 2</div></div>
+      <div style="display:flex;justify-content:space-around;font-size:4.2cqw;color:#666;margin-top:auto"><span>Domů</span><b style="color:var(--ua)">Vstupenky</b><span>Odměny</span><span>Účet</span></div></div></div>
+    <div class="phone"><div class="notch" style="background:#111318;color:#fff"><span>18:47</span><span>●●●</span></div>
+     <div class="ps dark">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:6cqw">PLG</b><span style="font-size:4.2cqw;color:#aaa">vlastní aplikace</span></div>
+      <div class="pcard"><b>Letní noc 2027</b><div style="color:#aaa">Třídenní · 2×</div><div class="qr" style="width:36cqw"></div></div>
+      <div class="pcard" style="color:#aaa">Další akce pro tebe: Open air ve městě, 2. 8.</div></div></div>
+   </div>
+   <div><span class="no">Obrazovky 8 a 9</span><h3>Aplikace pořadatele a „rub karty“: naše vlastní aplikace</h3><span class="tag r">8 Reálný produkt</span><span class="tag">9 Reálné, bez názvu</span>
+    <p><b>8:</b> vstupenky se všem hned uloží do aplikace pořadatele (venue app pořadatele, např. klubu nebo festivalu).</p>
+    <p><b>9:</b> při VFX switchi (asi 3 s) se obraz otočí jako karta a na rubu je naše vlastní aplikace. Jde jen o doplňující informaci. Aplikace nemá oficiální název, takže ji nepojmenovávejte, stačí logo PLG. Při switchi není CRM overlay.</p>
+    <dl><dt>Podklad</dt><dd>Screenshoty venue aplikací máme, pošleme</dd></dl></div>
+  </div>
+ </div>
+
+ <!-- PHASE 2 -->
+ <div class="ph" id="f2">
+  <header><h3>2 · Vstup a odbavení</h3><span class="t">0:28–0:48</span></header>
+  <p class="vo">„Bleskové odbavení bez front, spolehlivě i offline – pro festivaly, stadiony nebo divadla. A jakmile je návštěvník uvnitř, pošlete mu do aplikace voucher na občerstvení a motivujte ho k útratě.“</p>
+
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="scan"><div class="green"><div class="ok">✓</div><b style="font-size:9cqw">Platná</b><div>Třídenní vstupenka<br>Brána B · vstup 1/1</div><div style="font-size:5cqw;opacity:.85">Offline režim ✓</div></div></div>
+    <div class="kiosk"><div style="padding:5cqw;display:flex;flex-direction:column;gap:3.4cqw;background:#fff;color:var(--uink)">
+     <b style="font-size:7cqw">Kup si vstupenku</b><div style="color:#666">Letní noc 2027 · dnes</div>
+     <div class="pcard" style="display:flex;justify-content:space-between"><span>Jednodenní</span><b>990 Kč</b></div>
+     <div class="pcard" style="display:flex;justify-content:space-between;border-color:var(--ua)"><span>Třídenní</span><b>1 890 Kč</b></div>
+     <div class="pbtn">Zaplatit kartou nebo mobilem</div>
+     <div style="text-align:center;color:#666;font-size:4cqw">Vstupenka se vytiskne a uloží do aplikace</div></div></div>
+   </div>
+   <div><span class="no">Obrazovky 10 a 11</span><h3>Čtečka u brány a samoobslužný kiosek</h3><span class="tag r">Reálný produkt</span>
+    <p><b>10:</b> ostraha naskenuje QR z mobilu a čtečka svítí zeleně. Funguje i offline a chrání proti padělkům a opakovanému vstupu.</p>
+    <p><b>11:</b> kamarád bez lístku si ho za pár sekund koupí u kiosku.</p>
+    <dl><dt>Podklad</dt><dd>Kiosek: fotky a screenshoty máme. Čtečka: podklad doplníme.</dd><dt>VFX střihy</dt><dd>stejné obrazovky na festivalu, stadionu a v divadle</dd></dl></div>
+  </div>
+
+  <div class="scr">
+   <div class="shot">
+    <div class="phone" style="width:min(100%,200px)"><div class="notch lock"><span>17:05</span><span>●●●</span></div>
+     <div class="ps lock" style="padding-top:8cqw"><div class="push"><small>Letní noc · teď</small><b>Vítej uvnitř!</b><br>Tady je tvůj voucher na občerstvení. Uplatni ho u kteréhokoli baru.</div></div></div>
+    <div class="web" style="flex:1 1 300px"><div class="chrome"><i></i><i></i><i></i><span>crm.plg · Vstupy živě</span></div>
+     <div class="main" style="font-size:1.9cqw;min-height:0">
+      <div class="row" style="justify-content:space-between"><h4>Vstupy · Letní noc, pátek</h4><span class="chip ok">Živě</span></div>
+      <div class="g3"><div class="card"><div class="lbl">Uvnitř</div><div class="big">7 912</div></div><div class="card"><div class="lbl">Za poslední minutu</div><div class="big">146</div></div><div class="card"><div class="lbl">Odmítnuté skeny</div><div class="big">3</div></div></div>
+      <div class="card flow"><span class="node t">Spouštěč: průchod turniketem</span><span class="arrow">→</span><span class="node">Poslat nabídku: voucher</span><span class="arrow">→</span><span class="node">Push v aplikaci</span><span class="particle"></span></div></div></div>
+   </div>
+   <div><span class="no">Obrazovky 12 a 13</span><h3>Push s voucherem a živý čítač vstupů v CRM</h3><span class="tag r">12 Reálný produkt</span><span class="tag c">13 Filmová vizualizace</span>
+    <p><b>12:</b> sken je potvrzený check-in. CRM má spouštěč „průchod turniketem“ a akce „poslat nabídku“ a „push notifikace“, takže voucher po vstupu je reálný mechanismus.</p>
+    <p><b>13:</b> živý čítač vstupů je ve filmu vizualizace. V CRM dnes vstupenky a jejich stav jsou, ale takový dashboard ne.</p></div>
+  </div>
+ </div>
+
+ <!-- PHASE 3 -->
+ <div class="ph" id="f3">
+  <header><h3>3 · Cashless a tržby</h3><span class="t">0:48–1:05</span></header>
+  <p class="vo">„Cashless zrychlí obsluhu a zvýší útratu. U jednorázových akcí máte pod kontrolou finance všech externích obchodníků. U stálých provozů ho propojíte s ticketingem, aplikací i CRM – a odměníte věrné fanoušky.“</p>
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="term"><div style="padding:6cqw;display:flex;flex-direction:column;gap:3cqw;background:#fff">
+     <b>Bar 3 · Sever</b>
+     <div style="display:flex;justify-content:space-between"><span>2× Pivo 0,5 l</span><span>0 Kč</span></div>
+     <div style="display:flex;justify-content:space-between;color:var(--ok)"><span>Voucher občerstvení</span><span>uplatněn</span></div>
+     <div style="display:flex;justify-content:space-between"><span>Limonáda</span><span>65 Kč</span></div>
+     <div style="background:#e3f5ea;color:var(--ok);border-radius:3cqw;padding:5cqw;text-align:center;font-weight:700">Zaplaceno<br><span style="font-weight:400">Přilož telefon ✓</span></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 14</span><h3>Cashless terminál u stánku</h3><span class="tag r">Reálný produkt</span>
+    <p>Marek uplatní voucher, přiloží telefon a hned odchází. Formulace v textu: cashless pro jednorázové akce i stálé provozy. U jednorázových akcí jde o kontrolu financí externích obchodníků, u stálých provozů o propojení s ticketingem, aplikací a CRM.</p>
+    <dl><dt>Podklad</dt><dd>Video a fotky z MotoGP Brno, cashless video s Markem Ztraceným</dd></dl></div>
+  </div>
+  <div class="scr">
+   <div class="shot">
+    <div class="web"><div class="chrome"><i></i><i></i><i></i><span>crm.plg · Kontakt · Marek N.</span></div>
+     <div class="app" style="min-height:0"><div class="side"><b>PLG CRM</b><span>Přehled</span><span class="on">Kontakty</span><span>Kampaně</span><span>Věrnost</span></div>
+      <div class="main"><div class="row" style="justify-content:space-between"><h4>Marek N.</h4><span class="chip a">Věrnost: Stříbro → Zlato</span></div>
+       <div class="row"><span class="chip">Nákup ✓</span><span class="chip">Vstup ✓</span><span class="chip ok">Útrata 655 Kč</span><span class="particle"></span></div>
+       <div class="card"><div class="lbl">Tržby barů · dnes po hodinách</div>
+        <div class="bars"><i style="height:20%"></i><i style="height:34%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:71%"></i><i style="height:88%"></i></div></div></div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 15</span><h3>CRM: útrata obohatí profil, roste obrat baru</h3><span class="tag c">Filmová vizualizace</span>
+    <p>Datová částice z terminálu doletí do profilu zákazníka. Profil s nákupem, vstupem a útratou odpovídá 360° profilu v CRM. Graf tržeb barů je ve filmu vizualizace.</p></div>
+  </div>
+ </div>
+
+ <!-- PHASE 4 -->
+ <div class="ph" id="f4">
+  <header><h3>4 · Značka v kapse</h3><span class="t">1:05–1:17</span></header>
+  <p class="vo">„Mějte vlastní aplikaci přímo v telefonu fanouška. Vracejte ho do hry pomocí notifikací, odměn a partnerských výhod.“</p>
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="phone"><div class="notch"><span>19:20</span><span>●●●</span></div>
+     <div class="ps">
+      <div class="push" style="background:#101420;color:#fff"><small style="color:#aaa">Letní noc · teď</small><b>Máš úroveň Zlato!</b> Hraješ o festivalový merch.</div>
+      <h5>Odměny</h5>
+      <div class="pcard"><div style="display:flex;justify-content:space-between"><b>Zlato</b><span style="color:#666">1 240 b.</span></div><div style="height:3cqw;background:#e5e7eb;border-radius:99px;margin-top:2cqw"><div style="width:100%;height:100%;background:var(--ua);border-radius:99px"></div></div></div>
+      <div class="pcard">Slosování o merch · <b>jsi v něm</b></div>
+      <div class="pcard">Partner: −20 % na dopravu na festival</div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 16</span><h3>Aplikace pořadatele: úroveň a odměny</h3><span class="tag r">Reálný produkt</span>
+    <p>Díky útratě Marek dosáhne úrovně pro slosování o merch a ukáže telefon kamarádům. V CRM je věrnostní program s úrovněmi a spouštěčem „dosažena úroveň“. Venue aplikace umí notifikace, odměny a partnerské výhody.</p>
+    <dl><dt>Podklad</dt><dd>Screenshoty venue aplikací (kluby, arény)</dd></dl></div>
+  </div>
+ </div>
+
+ <!-- PHASE 5 -->
+ <div class="ph" id="f5">
+  <header><h3>5 · CRM a AI retence</h3><span class="t">1:17–1:32</span></header>
+  <p class="vo">„Přeměňte data z akce v další vyprodaný ročník. Náš AI asistent naplánuje a zautomatizuje remarketing na míru každému návštěvníkovi.“</p>
+  <div class="scr">
+   <div class="shot">
+    <div class="web" style="flex:1 1 320px"><div class="chrome"><i></i><i></i><i></i><span>crm.plg · AI asistent</span></div>
+     <div class="main" style="font-size:1.9cqw;min-height:0">
+      <div class="ai" style="display:flex;flex-direction:column;gap:1.2cqw">
+       <div class="q">Připrav kampaň na příští ročník pro návštěvníky s vysokou útratou.</div>
+       <div class="a"><b>Segment:</b> nákup + vstup + útrata nad 1 500 Kč · <b>2 310 kontaktů</b><br><b>Obsah:</b> osobní e-mail, kód −15 % na ročník 2028, platnost 14 dní<br><b>Automatizace:</b> připomínka po 5 dnech, push v aplikaci</div>
+       <div class="row"><span class="btn">Odeslat</span></div></div></div></div>
+    <div class="phone" style="width:min(100%,200px)"><div class="notch"><span>9:12</span><span>●●●</span></div>
+     <div class="ps" style="background:#fff"><b>Marku, díky za Letní noc!</b><div>Ročník 2028 pro tebe otevíráme dřív.</div><div class="pcard" style="text-align:center;border-style:dashed"><div style="color:#666;font-size:4cqw">tvůj kód</div><b style="font-size:7cqw">NOC28-MAREK</b><div>−15 %</div></div><div class="pbtn">Koupit dřív</div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 17</span><h3>AI remarketing a osobní e-mail se slevou</h3><span class="tag">Reálné, upravené pro film</span>
+    <p>Den po akci zadá pořadatel AI asistentovi pokyn a Markovi přijde osobní e-mail s kódem. Segment podle nákupu, vstupu a útraty, automatizace a e-mail jsou reálné části CRM. Zadání celé kampaně jednou větou je filmová zkratka.</p></div>
+  </div>
+ </div>
+
+ <!-- PHASE 6 -->
+ <div class="ph" id="f6">
+  <header><h3>6 · Kompletní ekosystém a Advertising Services</h3><span class="t">1:32–1:50</span></header>
+  <p class="vo">„Celý produktový ekosystém na jednom místě – všechny prodejní kanály i útraty pod kontrolou. A pro maximální vyprodání pak zapojte Advertising Services PLG group – newsletter, sociální sítě, bannery, digitální kampaně i PR.“</p>
+  <div class="scr ph1">
+   <div class="shot">
+    <div class="term" style="width:min(100%,280px);border-bottom-width:10px"><div style="padding:5cqw;display:flex;flex-direction:column;gap:3cqw;background:#fff">
+     <div style="display:flex;justify-content:space-between"><b>Pokladna 2</b><span style="color:#666">Letní noc</span></div>
+     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw"><div class="pcard" style="padding:3cqw">Jednodenní<br><b>990 Kč</b></div><div class="pcard" style="padding:3cqw;border-color:var(--ua)">Třídenní<br><b>1 890 Kč</b></div><div class="pcard" style="padding:3cqw">VIP<br><b>3 490 Kč</b></div><div class="pcard" style="padding:3cqw">Parkování<br><b>250 Kč</b></div></div>
+     <div style="display:flex;justify-content:space-between"><span>Celkem</span><b>1 890 Kč</b></div><div class="pbtn">Platba kartou</div></div></div>
+   </div>
+   <div><span class="no">Obrazovka 18</span><h3>Pokladna</h3><span class="tag r">Reálný produkt</span>
+    <p>Pokladna je ve finále jedním z kanálů na orbitu kolem SSO. Stačí krátký záběr nebo ikona.</p>
+    <dl><dt>Podklad</dt><dd>Doplníme screenshot pokladního rozhraní</dd></dl></div>
+  </div>
+  <div class="scr">
+   <div class="shot"><p class="small" style="margin:0;color:#111;align-self:center">Master dashboard je nahoře na stránce jako hlavní obrázek.</p></div>
+   <div><span class="no">Master dashboard</span><h3>Celý ekosystém na jednom místě</h3><span class="tag c">Filmová vizualizace</span>
+    <p>Kamera odjede a ukáže SSO uprostřed, kolem něj kanály Aplikace, Marketplace, Widgety, Kiosky, Pokladny a Cashless. Dashboard CRM je ve vývoji, proto jde o vizualizaci.</p>
+    <p><b>Advertising Services</b>: newsletter, sociální sítě, bannery na webu, digitální kampaně a PR. Po aktivaci graf prodejů zrychlí, ale <b>kapacitu nepřekročí ani jí nedosáhne</b>.</p></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band plane" id="podklady">
+<div class="in">
+ <h2>Co máme k dispozici a co ještě dodáme</h2>
+ <p>Reálné podklady pošleme zvlášť ke každé obrazovce. Screenshoty z CRM pocházejí z demo prostředí bez skutečných zákaznických dat.</p>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Modul</th><th>Obrazovky</th><th>Stav produktu</th><th>Podklad</th></tr></thead>
+  <tbody>
+   <tr><td>Partnerský portál</td><td>1</td><td class="st">Reálný</td><td>Video založení akce, screenshoty doplníme</td></tr>
+   <tr><td>CRM (kontakty, kampaně, segmenty, e-maily, věrnost)</td><td>2, 3, 4, 15, 17</td><td class="st">Reálný</td><td>Demo prostředí a popis funkcí, AI videa ze Sport Alive</td></tr>
+   <tr><td>AI asistent v CRM</td><td>2, 17</td><td class="st">Reálný, ve filmu zkrácený</td><td>Dnes pomáhá se segmenty; celé kampaně jsou zkratka</td></tr>
+   <tr><td>SSO identita</td><td>5</td><td class="st">Reálný</td><td>Screenshoty máme</td></tr>
+   <tr><td>Marketplace PLG group</td><td>6</td><td class="st">Reálný</td><td>Veřejný web, nákupní proces dodáme</td></tr>
+   <tr><td>Prodejní widget (Widget Studio)</td><td>7</td><td class="st">Reálný</td><td>Prezentace Widget 2.0, živý příklad Positivus Festival</td></tr>
+   <tr><td>Aplikace pořadatele (venue apps)</td><td>8, 12, 16</td><td class="st">Reálný</td><td>Screenshoty klubových aplikací</td></tr>
+   <tr><td>Vlastní aplikace PLG</td><td>9</td><td class="st">Reálný, bez názvu</td><td>Jen logo PLG, nepojmenovávat</td></tr>
+   <tr><td>Čtečka</td><td>10</td><td class="st">Reálný</td><td>Doplníme</td></tr>
+   <tr><td>Samoobslužný kiosek</td><td>11</td><td class="st">Reálný</td><td>Fotky a screenshoty máme</td></tr>
+   <tr><td>Cashless</td><td>14</td><td class="st">Reálný</td><td>Video a fotky z MotoGP Brno, video s Markem Ztraceným</td></tr>
+   <tr><td>Pokladna</td><td>18</td><td class="st">Reálný</td><td>Doplníme</td></tr>
+   <tr><td>Živé vstupy, graf tržeb, master dashboard</td><td>13, 15, MD</td><td class="st">Vizualizace</td><td>Mockupy na této stránce</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="body">
+<div class="in">
+ <h2>Čtyři body, na které je třeba při výrobě myslet</h2>
+ <div class="open plane" style="padding:16px">
+  <div class="k"><h3>Advertising Services nesmí slibovat vyprodání</h3><p>Graf po aktivaci roste rychleji, ale nedosáhne kapacity. Ani voiceover, ani obraz neříká „vyprodáno“. Scénář v4 má v popisu ještě „k vyprodání kapacity“, tohle platí místo toho.</p></div>
+  <div><h3>Formulace cashless</h3><p>Platí znění ze scénáře v4: jednorázové akce (kontrola financí externích obchodníků) i stálé provozy (propojení s ticketingem, aplikací a CRM).</p></div>
+  <div><h3>2Score ve filmu není</h3><p>Alternativa s 2Score vypadla. Nepoužívejte ji v žádné obrazovce ani overlayi.</p></div>
+  <div><h3>Storyboard je ilustrativní</h3><p>Rozhraní ve storyboardu jsou zástupná. Pro animatik platí mockupy na této stránce, pro finální kresbu reálné screenshoty.</p></div>
+ </div>
+</div>
+</section>
+
+<footer class="band plane"><div class="in"><p>Připraveno podle scénáře „PLG group B2B video, verze 4“ a dostupných produktových podkladů PLG group. Kontakt pro podklady a demo přístupy: produktový tým PLG.</p></div></footer>
+
+</body>
+</html>
